@@ -1,0 +1,4 @@
+.vev/
+.env
+test_data.sql
+__pycache__/

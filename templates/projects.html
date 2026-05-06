@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Projects</h1>
+
+<div class="card">
+<h2>Add Project</h2>
+
+<form method="POST" action="{{ url_for('add_project') }}">
+    <input name="title" placeholder="Project Title" required>
+    <input type="date" name="start_date" required>
+    <input type="date" name="end_date" required>
+    <input type="number" name="planned_duration" placeholder="Duration" required>
+
+    <select name="status">
+        <option value="active">Active</option>
+        <option value="completed">Completed</option>
+        <option value="paused">Paused</option>
+    </select>
+
+    <select name="leader_id">
+        {% for f in faculty %}
+            <option value="{{ f.member_id }}">
+                {{ f.first_name }} {{ f.last_name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">Add Project</button>
+</form>
+</div>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Title</th>
+    <th>Start</th>
+    <th>End</th>
+    <th>Duration</th>
+    <th>Status</th>
+    <th>Leader</th>
+    <th>Update</th>
+    <th>Delete</th>
+</tr>
+
+{% for p in projects %}
+<tr>
+    <form method="POST" action="{{ url_for('update_project', project_id=p.project_id) }}">
+        <td>{{ p.project_id }}</td>
+        <td><input name="title" value="{{ p.title }}"></td>
+        <td><input type="date" name="start_date" value="{{ p.start_date }}"></td>
+        <td><input type="date" name="end_date" value="{{ p.end_date }}"></td>
+        <td><input type="number" name="planned_duration" value="{{ p.planned_duration }}"></td>
+        <td>
+            <select name="status">
+                <option value="active" {% if p.status == 'active' %}selected{% endif %}>Active</option>
+                <option value="completed" {% if p.status == 'completed' %}selected{% endif %}>Completed</option>
+                <option value="paused" {% if p.status == 'paused' %}selected{% endif %}>Paused</option>
+            </select>
+        </td>
+        <td>
+            <select name="leader_id">
+                {% for f in faculty %}
+                    <option value="{{ f.member_id }}" {% if p.leader_id == f.member_id %}selected{% endif %}>
+                        {{ f.first_name }} {{ f.last_name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </td>
+        <td><button type="submit">Update</button></td>
+    </form>
+
+    <td>
+        <form method="POST" action="{{ url_for('delete_project', project_id=p.project_id) }}">
+            <button type="submit">Delete</button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

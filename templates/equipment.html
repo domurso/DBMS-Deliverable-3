@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Equipment</h1>
+
+<div class="card">
+<h2>Add Equipment</h2>
+
+<form method="POST" action="{{ url_for('add_equipment') }}">
+<input name="name" placeholder="Equipment Name" required>
+<input name="type" placeholder="Type" required>
+<textarea name="manual_text" placeholder="Manual Text"></textarea>
+<button type="submit">Add Equipment</button>
+</form>
+</div>
+
+<table>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Type</th>
+<th>Manual</th>
+<th>Update</th>
+<th>Delete</th>
+</tr>
+
+{% for e in equipment %}
+<tr>
+<form method="POST" action="{{ url_for('update_equipment', equipment_id=e.equipment_id) }}">
+    <td>{{ e.equipment_id }}</td>
+    <td><input name="name" value="{{ e.name }}"></td>
+    <td><input name="type" value="{{ e.type }}"></td>
+    <td><textarea name="manual_text">{{ e.manual_text }}</textarea></td>
+    <td><button type="submit">Update</button></td>
+</form>
+
+<td>
+    <form method="POST" action="{{ url_for('delete_equipment', equipment_id=e.equipment_id) }}">
+        <button type="submit">Delete</button>
+    </form>
+</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

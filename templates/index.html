@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Research Lab UI Home</h1>
+
+<div class="card">
+<h2>Main Menu</h2>
+
+<h3>1. Project and Member Management</h3>
+<ul>
+    <li><a href="{{ url_for('members') }}">Modify LabMember table</a></li>
+    <li><a href="{{ url_for('projects') }}">Modify Project Table</a></li>
+    <li><a href="{{ url_for('project_status') }}">Project Status</a></li>
+    <li><a href="{{ url_for('grant_members') }}">Show Members of Grants</a></li>
+    <li><a href="{{ url_for('mentorship_same_project') }}">Show Mentorship Relations on Same Project</a></li>
+</ul>
+
+<h3>2. Equipment Usage Tracking</h3>
+<ul>
+    <li><a href="{{ url_for('equipment') }}">Modify Equipment Table</a></li>
+    <li><a href="{{ url_for('equipment_status') }}">Show Equipment Status</a></li>
+    <li><a href="{{ url_for('current_equipment_users') }}">Show Current Users of Equipment</a></li>
+</ul>
+
+<h3>3. Grant and Publication Reporting</h3>
+<ul>
+    <li><a href="{{ url_for('reports') }}">Reports Menu</a></li>
+</ul>
+</div>
+{% endblock %}

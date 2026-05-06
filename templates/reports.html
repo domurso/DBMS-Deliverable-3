@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Reports Menu</h1>
+
+<div class="card">
+<ul>
+<li><a href="{{ url_for('top_projects') }}">Top 5 projects by total grant funding</a></li>
+<li><a href="{{ url_for('top_mentors') }}">Mentors whose mentees produced the most publications</a></li>
+<li><a href="{{ url_for('student_publications') }}">Student publications per major and year</a></li>
+<li><a href="{{ url_for('productive_years') }}">Three most productive student publication years</a></li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Projects Ended Before Date X</h2>
+
+<form method="POST" action="{{ url_for('projects_before_date') }}">
+<input type="date" name="date_x" required>
+<button type="submit">Run Report</button>
+</form>
+</div>
+{% endblock %}

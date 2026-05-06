@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{{ title }}</h1>
+
+{% if projects %}
+<div class="card">
+    <form method="POST">
+        <select name="project_id">
+            {% for p in projects %}
+                <option value="{{ p.project_id }}">{{ p.title }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Submit</button>
+    </form>
+</div>
+{% endif %}
+
+{% if grants %}
+<div class="card">
+    <form method="POST">
+        <select name="grant_id">
+            {% for g in grants %}
+                <option value="{{ g.grant_id }}">
+                    {{ g.funding_agency }} - ${{ g.budget }}
+                </option>
+            {% endfor %}
+        </select>
+        <button type="submit">Submit</button>
+    </form>
+</div>
+{% endif %}
+
+{% if equipment_list %}
+<div class="card">
+    <form method="POST">
+        <select name="equipment_id">
+            {% for e in equipment_list %}
+                <option value="{{ e.equipment_id }}">{{ e.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Submit</button>
+    </form>
+</div>
+{% endif %}
+
+{% if rows %}
+<table>
+    <tr>
+        {% for key in rows[0].keys() %}
+            <th>{{ key }}</th>
+        {% endfor %}
+    </tr>
+
+    {% for row in rows %}
+    <tr>
+        {% for value in row.values() %}
+            <td>{{ value }}</td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No results to display.</p>
+{% endif %}
+
+{% endblock %}

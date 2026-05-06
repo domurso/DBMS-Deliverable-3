@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Members</h1>
+
+<div class="card">
+<h2>Search Members</h2>
+<form method="GET">
+    <input type="text" name="search" value="{{ search }}" placeholder="Search by name or type">
+    <button type="submit">Search</button>
+</form>
+</div>
+
+<div class="card">
+<h2>Add Member</h2>
+<form method="POST" action="{{ url_for('add_member') }}">
+    <input name="first_name" placeholder="First Name" required>
+    <input name="last_name" placeholder="Last Name" required>
+    <input type="date" name="join_date" required>
+
+    <select name="member_type" id="member_type" required>
+        <option value="faculty">Faculty</option>
+        <option value="student">Student</option>
+        <option value="collaborator">Collaborator</option>
+    </select>
+
+    <div id="faculty_field">
+        <input name="department" id="department" placeholder="Department">
+    </div>
+
+    <div id="student_field" style="display:none;">
+        <input name="student_number" id="student_number" placeholder="Student Number">
+        <input name="academic_level" id="academic_level" placeholder="Academic Level">
+        <input name="major" id="major" placeholder="Major">
+    </div>
+
+    <div id="collaborator_field" style="display:none;">
+        <input name="affiliation" id="affiliation" placeholder="Affiliation">
+    </div>
+
+    <button type="submit">Add Member</button>
+</form>
+</div>
+
+<script>
+function toggleMemberFields() {
+const memberType = document.getElementById("member_type").value;
+const facultyField = document.getElementById("faculty_field");
+const studentField = document.getElementById("student_field");
+const collaboratorField = document.getElementById("collaborator_field");
+const departmentInput = document.getElementById("department");
+const studentNumberInput = document.getElementById("student_number");
+const academicLevelInput = document.getElementById("academic_level");
+const majorInput = document.getElementById("major");
+const affiliationInput = document.getElementById("affiliation");
+
+if (memberType === "faculty") {
+    facultyField.style.display = "block";
+    studentField.style.display = "none";
+    collaboratorField.style.display = "none";
+    departmentInput.required = true;
+    studentNumberInput.required = false;
+    academicLevelInput.required = false;
+    majorInput.required = false;
+    affiliationInput.required = false;
+} else if (memberType === "student") {
+    facultyField.style.display = "none";
+    studentField.style.display = "block";
+    collaboratorField.style.display = "none";
+    departmentInput.required = false;
+    studentNumberInput.required = true;
+    academicLevelInput.required = true;
+    majorInput.required = true;
+    affiliationInput.required = false;
+} else if (memberType === "collaborator") {
+    facultyField.style.display = "none";
+    studentField.style.display = "none";
+    collaboratorField.style.display = "block";
+    departmentInput.required = false;
+    studentNumberInput.required = false;
+    academicLevelInput.required = false;
+    majorInput.required = false;
+    affiliationInput.required = true;
+} else {
+    facultyField.style.display = "none";
+    studentField.style.display = "none";
+    collaboratorField.style.display = "none";
+    departmentInput.required = false;
+    studentNumberInput.required = false;
+    academicLevelInput.required = false;
+    majorInput.required = false;
+    affiliationInput.required = false;
+}
+}
+
+document.getElementById("member_type").addEventListener("change", toggleMemberFields);
+toggleMemberFields();
+</script>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>First</th>
+    <th>Last</th>
+    <th>Join Date</th>
+    <th>Type</th>
+    <th>Update</th>
+    <th>Delete</th>
+</tr>
+
+{% for m in members %}
+<tr>
+    <form method="POST" action="{{ url_for('update_member', member_id=m.member_id) }}">
+        <td>{{ m.member_id }}</td>
+        <td><input name="first_name" value="{{ m.first_name }}"></td>
+        <td><input name="last_name" value="{{ m.last_name }}"></td>
+        <td><input type="date" name="join_date" value="{{ m.join_date }}"></td>
+        <td>
+            <select name="member_type">
+                <option value="faculty" {% if m.member_type == 'faculty' %}selected{% endif %}>Faculty</option>
+                <option value="student" {% if m.member_type == 'student' %}selected{% endif %}>Student</option>
+                <option value="collaborator" {% if m.member_type == 'collaborator' %}selected{% endif %}>Collaborator</option>
+            </select>
+        </td>
+        <td><button type="submit">Update</button></td>
+    </form>
+
+    <td>
+        <form method="POST" action="{{ url_for('delete_member', member_id=m.member_id) }}">
+            <button type="submit">Delete</button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
